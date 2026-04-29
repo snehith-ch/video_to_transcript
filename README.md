@@ -9,6 +9,72 @@ This project uses `openai-whisper` to convert one or more video files into text.
 - `transcribe_video.py` as the main CLI
 - `transcribe_video.sh` as a small wrapper that activates the venv for you
 
+## Prerequisites
+
+Before running this project, make sure you have:
+
+- Python 3.10 or newer
+- `pip`
+- `ffmpeg`
+- Git, if you want to clone the repository
+
+This project has been tested locally with Python 3.12.3. The installed `torch` dependency requires Python 3.10 or newer.
+
+You can check your installed versions with:
+
+```bash
+python3 --version
+pip --version
+ffmpeg -version
+git --version
+```
+
+## Quick start
+
+Clone the repository and open the project folder:
+
+```bash
+git clone https://github.com/snehith-ch/video_to_transcript.git
+cd video_to_transcript
+```
+
+Create and activate a virtual environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install the required Python package:
+
+```bash
+pip install -r requirements.txt
+```
+
+Make the wrapper script executable:
+
+```bash
+chmod +x transcribe_video.sh
+```
+
+Run transcription on a video:
+
+```bash
+./transcribe_video.sh /path/to/video.mp4
+```
+
+For faster transcription, use the smaller Whisper model. This can finish sooner, but the transcript may be less accurate:
+
+```bash
+./transcribe_video.sh /path/to/video.mp4 --model tiny
+```
+
+For less terminal output, hide the progress display:
+
+```bash
+./transcribe_video.sh /path/to/video.mp4 --progress off
+```
+
 ## Run it
 
 Transcribe a single video and print paragraph blocks in the terminal:
